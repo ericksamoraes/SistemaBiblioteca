@@ -1,0 +1,103 @@
+@startuml
+title Sistema de Gestao de Biblioteca Universitaria - Diagrama de Classes
+skinparam classAttributeIconSize 0
+hide empty members
+
+abstract class Pessoa { -nome: String }
+abstract class Membro {
+  -matricula: String
+  -cadastroValido: boolean
+  +getTipo(): TipoMembro
+  +validarElegibilidadeParaEmprestimo(data, limite): void
+  +getQuantidadeEmprestimosAtivos(): long
+}
+class Aluno
+class Professor
+class Funcionario
+class Bibliotecario { -codigoFuncionario: String\n-ativo: boolean }
+
+class Livro {
+  -isbn: String
+  -titulo: String
+  -autor: String
+  +possuiTodosExemplaresEmprestados(): boolean
+}
+class Exemplar {
+  -codigoPatrimonio: String
+  -estado: EstadoExemplar
+  +emprestar(): void
+  +receberDevolucao(condicao): void
+}
+class Emprestimo {
+  -id: String
+  -dataRetirada: LocalDate
+  -dataPrevistaDevolucao: LocalDate
+  -dataEfetivaDevolucao: LocalDate
+  +isEmAtraso(data): boolean
+  +calcularDiasAtraso(data): long
+  +encerrar(data): void
+}
+class Reserva {
+  -id: String
+  -dataReserva: LocalDate
+  -dataLimiteRetirada: LocalDate
+  -situacao: SituacaoReserva
+  +disponibilizarParaRetirada(limite): void
+  +atender(): void
+}
+class Multa {
+  -diasAtraso: long
+  -valorDiarioAplicado: BigDecimal
+  -valor: BigDecimal
+  -situacao: SituacaoMulta
+  +registrarPagamento(data): void
+}
+class PoliticaBiblioteca {
+  -prazoEmprestimoDias: int = 14
+  -limiteEmprestimosAtivos: int = 3
+  -prazoRetiradaReservaDias: int
+  -valorDiarioMulta: BigDecimal
+}
+class BibliotecaService {
+  +cadastrarLivro(admin, livro): void
+  +cadastrarExemplar(admin, isbn, patrimonio, estado): void
+  +cadastrarMembro(admin, membro): void
+  +registrarEmprestimo(admin, matricula, patrimonio, data): Emprestimo
+  +registrarDevolucao(admin, patrimonio, data, condicao): Optional<Multa>
+  +registrarReserva(matricula, isbn, data): Reserva
+  +registrarPagamentoMulta(admin, membro, indice, data): void
+}
+
+enum TipoMembro { ALUNO; PROFESSOR; FUNCIONARIO }
+enum EstadoExemplar { DISPONIVEL; EMPRESTADO; RESERVADO; DANIFICADO; INDISPONIVEL }
+enum SituacaoReserva { PENDENTE; DISPONIVEL_PARA_RETIRADA; ATENDIDA; CANCELADA; EXPIRADA }
+enum SituacaoMulta { PENDENTE; PAGA }
+
+Pessoa <|-- Membro
+Membro <|-- Aluno
+Membro <|-- Professor
+Membro <|-- Funcionario
+Pessoa <|-- Bibliotecario
+Membro --> TipoMembro
+Exemplar --> EstadoExemplar
+Reserva --> SituacaoReserva
+Multa --> SituacaoMulta
+
+Livro "1" *-- "0..*" Exemplar : compoe
+Livro "1" *-- "0..*" Reserva : fila
+Membro "1" -- "0..*" Emprestimo : responsavel
+Membro "1" -- "0..*" Multa : possui
+Emprestimo "1" --> "1" Exemplar
+Multa "1" --> "1" Emprestimo : referente
+Reserva "1" --> "1" Membro
+BibliotecaService *-- PoliticaBiblioteca
+BibliotecaService ..> Livro
+BibliotecaService ..> Membro
+BibliotecaService ..> Exemplar
+BibliotecaService ..> Emprestimo
+BibliotecaService ..> Reserva
+BibliotecaService ..> Multa
+Bibliotecario ..> BibliotecaService : administra
+@enduml
+
+

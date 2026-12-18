@@ -1,0 +1,20 @@
+@startuml
+title UC01 - Comunicacao: emprestimo
+left to right direction
+object "membro:Membro" as membro
+object "ui:Main" as ui
+object "service:BibliotecaService" as service
+object "exemplar:Exemplar" as exemplar
+object "emprestimo:Emprestimo" as emprestimo
+
+membro -> ui : 1: solicitar emprestimo
+ui -> service : 1.1: registrarEmprestimo(...)
+service -> membro : 1.1.1: validarElegibilidade(...)
+service -> exemplar : 1.1.2: estaDisponivelParaEmprestimo()
+service -> emprestimo : 1.1.3: criar(hoje, 14 dias)
+service -> exemplar : 1.1.4: emprestar()
+service -> ui : 1.2: confirmar prazo
+ui -> membro : 1.3: exibir confirmacao
+@enduml
+
+

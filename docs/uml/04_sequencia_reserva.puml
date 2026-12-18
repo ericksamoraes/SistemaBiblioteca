@@ -1,0 +1,33 @@
+@startuml
+title UC03 - Registrar reserva de livro
+actor Membro
+participant "Main/UI" as UI
+participant "BibliotecaService" as BS
+participant "Membro" as MB
+participant "Livro" as LI
+participant "Reserva" as RE
+
+Membro -> UI : solicitarReserva(matricula, isbn)
+UI -> BS : registrarReserva(matricula, isbn, hoje)
+BS -> MB : isCadastroValido()
+alt cadastro valido
+  BS -> LI : possuiTodosExemplaresEmprestados()
+  alt todos os exemplares emprestados
+    BS -> LI : possuiReservaAtivaDo(membro)
+    alt nao existe reserva duplicada
+      create RE
+      BS -> RE : new(livro, membro, hoje)
+      BS -> LI : adicionarReserva(RE)
+      BS --> UI : Reserva PENDENTE (FIFO)
+      UI --> Membro : confirmar posicao na fila
+    else duplicada
+      BS --> UI : RegraNegocioException
+    end
+  else ha exemplar disponivel
+    BS --> UI : RegraNegocioException
+  end
+else cadastro invalido
+  BS --> UI : RegraNegocioException
+end
+@enduml
+

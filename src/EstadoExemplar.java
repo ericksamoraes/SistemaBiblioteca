@@ -1,0 +1,5 @@
+public enum EstadoExemplar {
+    DISPONIVEL, EMPRESTADO, RESERVADO, DANIFICADO, INDISPONIVEL
+}
+
+

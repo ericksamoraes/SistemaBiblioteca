@@ -1,0 +1,31 @@
+@startuml
+title UC01 - Registrar emprestimo
+actor Membro
+participant "Main/UI" as UI
+participant "BibliotecaService" as BS
+participant "Membro" as MB
+participant "Exemplar" as EX
+participant "Emprestimo" as EMP
+
+Membro -> UI : solicitarEmprestimo(matricula, patrimonio)
+UI -> BS : registrarEmprestimo(admin, matricula, patrimonio, hoje)
+BS -> MB : validarElegibilidadeParaEmprestimo(hoje, 3)
+alt cadastro valido, sem pendencias e menos de 3 ativos
+  BS -> EX : estaDisponivelParaEmprestimo()
+  alt disponivel e em boas condicoes
+    create EMP
+    BS -> EMP : new(exemplar, membro, hoje, 14)
+    BS -> EX : emprestar()
+    BS --> UI : Emprestimo (prazo = hoje + 14)
+    UI --> Membro : confirmar emprestimo
+  else indisponivel/danificado
+    BS --> UI : RegraNegocioException
+    UI --> Membro : informar motivo
+  end
+else cadastro invalido, limite ou pendencia
+  BS --> UI : RegraNegocioException
+  UI --> Membro : informar motivo
+end
+@enduml
+
+

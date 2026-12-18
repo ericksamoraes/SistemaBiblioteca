@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Erick Moraes - PB TP2 - Sistema de Biblioteca</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body { color:#172033; font-family:Arial, Helvetica, sans-serif; margin:0; }
+  .page { min-height:268mm; break-after:page; position:relative; padding-bottom:11mm; }
+  .cover { display:flex; min-height:268mm; flex-direction:column; justify-content:space-between; text-align:center; padding:23mm 0 10mm; }
+  h1 { font-size:25pt; line-height:1.12; margin:0; color:#0b3558; }
+  h2 { background:#fff; color:#0b3558; border-bottom:2px solid #2b8a9f; font-size:17pt; margin:0 0 10px; padding-bottom:5px; position:relative; z-index:5; }
+  h3 { color:#0b3558; font-size:12pt; margin:10px 0 5px; }
+  p, li { font-size:10.4pt; line-height:1.42; }
+  .subtitle { font-size:14pt; color:#436176; margin-top:11px; }
+  .meta { line-height:1.7; font-size:12pt; }
+  .badge { display:inline-block; background:#e6f5f5; border:1px solid #79b8c1; border-radius:14px; color:#0b5665; font-size:9pt; margin:4px; padding:5px 11px; }
+  .footer { bottom:0; color:#667085; font-size:8pt; left:0; position:absolute; right:0; text-align:center; }
+  .note { background:#f4f8fa; border-left:4px solid #2b8a9f; font-size:9.5pt; line-height:1.35; margin:7px 0 10px; padding:8px 10px; }
+  .legend { display:flex; flex-wrap:wrap; font-size:8.5pt; gap:8px 16px; margin:3px 0 8px; }
+  .legend span::before { content:""; display:inline-block; height:10px; margin-right:4px; vertical-align:-1px; width:10px; }
+  .core::before { background:#d9f2f3; border:1px solid #2b8a9f; } .entity::before { background:#fff8dd; border:1px solid #d6a500; } .actor::before { background:#f0e7f6; border:1px solid #845ea4; }
+  svg { display:block; height:auto; max-height:209mm; width:100%; }
+  .uml { fill:#fff; stroke:#24445c; stroke-width:1.5; }
+  .uml-core { fill:#d9f2f3; stroke:#147483; stroke-width:1.5; }
+  .uml-entity { fill:#fff8dd; stroke:#a57900; stroke-width:1.5; }
+  .uml-actor { fill:#f0e7f6; stroke:#845ea4; stroke-width:1.5; }
+  .line { stroke:#45647b; stroke-width:1.35; fill:none; marker-end:url(#arrow); }
+  .assoc { stroke:#45647b; stroke-width:1.15; fill:none; }
+  .life { stroke:#8799a8; stroke-dasharray:5 4; stroke-width:1; }
+  .msg { stroke:#1d6680; stroke-width:1.4; fill:none; marker-end:url(#arrow); }
+  .ret { stroke:#6b7280; stroke-dasharray:4 3; stroke-width:1.2; fill:none; marker-end:url(#arrow); }
+  .box { fill:#fff; stroke:#24445c; stroke-width:1.4; rx:3; }
+  .alt { fill:#f7fafc; stroke:#8aa7b7; stroke-width:1; }
+  .t { fill:#172033; font-size:12px; } .small { fill:#334155; font-size:10px; } .tiny { fill:#334155; font-size:8.8px; }
+  .title { fill:#0b3558; font-size:15px; font-weight:bold; } .bold { font-weight:bold; }
+  table { border-collapse:collapse; font-size:8.6pt; width:100%; }
+  th { background:#0b5665; color:white; text-align:left; }
+  th, td { border:1px solid #b5c5cd; padding:5px 6px; vertical-align:top; }
+  tr:nth-child(even) td { background:#f6fafb; }
+  .two { display:grid; gap:12px; grid-template-columns:1fr 1fr; }
+  .check { color:#05723e; font-weight:bold; }
+  @media print { .page:last-child { break-after:auto; } }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="meta">INSTITUTO INFNET<br><br>ERICK SILVA ANDRADE MORAES</div>
+  <div>
+    <h1>SISTEMA DE GESTAO<br>DE BIBLIOTECA UNIVERSITARIA</h1>
+    <p class="subtitle">Projeto de Bloco - TP2</p>
+    <p>
+      <span class="badge">Modelagem UML</span><span class="badge">Java orientado a objetos</span><span class="badge">Rastreabilidade modelo-codigo</span>
+    </p>
+  </div>
+  <div class="meta">RIO DE JANEIRO/RJ<br>2026</div>
+  <div class="footer">Erick Silva Andrade Moraes | Projeto de Bloco (PB) - TP2</div>
+</section>
+
+<section class="page">
+  <h2>1. Diagrama de classes</h2>
+  <p>O modelo separa a interface de console da camada de casos de uso (<b>BibliotecaService</b>) e das entidades do dominio. A composicao evidencia que livro possui exemplares e fila de reservas; um emprestimo liga membro e exemplar; uma multa registra o atraso do emprestimo.</p>
+  <div class="legend"><span class="core">controle/politica</span><span class="entity">entidade de dominio</span><span class="actor">pessoa/papel</span></div>
+  <svg viewBox="0 0 1050 680" aria-label="Diagrama de classes UML">
+    <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#45647b"/></marker></defs>
+    <text x="425" y="18" class="title">Modelo de dominio e casos de uso</text>
+    <rect x="18" y="48" width="180" height="90" class="uml-actor"/><text x="78" y="68" class="t bold">&lt;&lt;abstract&gt;&gt;</text><text x="82" y="86" class="t bold">Pessoa</text><line x1="18" y1="95" x2="198" y2="95" class="assoc"/><text x="30" y="112" class="small">- nome: String</text>
+    <rect x="18" y="195" width="180" height="129" class="uml-actor"/><text x="75" y="214" class="t bold">&lt;&lt;abstract&gt;&gt;</text><text x="80" y="232" class="t bold">Membro</text><line x1="18" y1="242" x2="198" y2="242" class="assoc"/><text x="29" y="258" class="small">- matricula: String</text><text x="29" y="273" class="small">- cadastroValido: boolean</text><text x="29" y="294" class="tiny">+ validarElegibilidade(...)</text><text x="29" y="310" class="tiny">+ getQuantidadeAtivos()</text>
+    <rect x="18" y="390" width="75" height="47" class="uml-actor"/><text x="36" y="418" class="t bold">Aluno</text><rect x="108" y="390" width="86" height="47" class="uml-actor"/><text x="116" y="418" class="t bold">Professor</text><rect x="54" y="458" width="107" height="47" class="uml-actor"/><text x="67" y="486" class="t bold">Funcionario</text>
+    <rect x="18" y="548" width="180" height="76" class="uml-actor"/><text x="65" y="573" class="t bold">Bibliotecario</text><line x1="18" y1="583" x2="198" y2="583" class="assoc"/><text x="29" y="601" class="small">- codigoFuncionario</text><text x="29" y="616" class="small">- ativo: boolean</text>
+    <rect x="345" y="45" width="210" height="144" class="uml-core"/><text x="395" y="69" class="t bold">BibliotecaService</text><line x1="345" y1="78" x2="555" y2="78" class="assoc"/><text x="356" y="96" class="tiny">+ cadastrarLivro(...)</text><text x="356" y="111" class="tiny">+ cadastrarExemplar(...)</text><text x="356" y="126" class="tiny">+ cadastrarMembro(...)</text><text x="356" y="141" class="tiny">+ registrarEmprestimo(...)</text><text x="356" y="156" class="tiny">+ registrarDevolucao(...)</text><text x="356" y="171" class="tiny">+ registrarReserva(...)</text>
+    <rect x="650" y="45" width="175" height="96" class="uml-core"/><text x="680" y="70" class="t bold">PoliticaBiblioteca</text><line x1="650" y1="79" x2="825" y2="79" class="assoc"/><text x="661" y="97" class="tiny">- prazo: 14 dias</text><text x="661" y="112" class="tiny">- limite: 3 ativos</text><text x="661" y="127" class="tiny">- valor diario: R$</text>
+    <rect x="850" y="40" width="175" height="124" class="uml-entity"/><text x="916" y="64" class="t bold">Livro</text><line x1="850" y1="73" x2="1025" y2="73" class="assoc"/><text x="861" y="91" class="small">- isbn: String</text><text x="861" y="106" class="small">- titulo: String</text><text x="861" y="121" class="small">- autor: String</text><text x="861" y="143" class="tiny">+ todosEmprestados()</text>
+    <rect x="840" y="225" width="185" height="104" class="uml-entity"/><text x="893" y="248" class="t bold">Exemplar</text><line x1="840" y1="258" x2="1025" y2="258" class="assoc"/><text x="852" y="276" class="small">- codigoPatrimonio</text><text x="852" y="291" class="small">- estado: EstadoExemplar</text><text x="852" y="313" class="tiny">+ emprestar() / receberDevolucao()</text>
+    <rect x="580" y="258" width="205" height="132" class="uml-entity"/><text x="640" y="281" class="t bold">Emprestimo</text><line x1="580" y1="291" x2="785" y2="291" class="assoc"/><text x="592" y="309" class="small">- dataRetirada</text><text x="592" y="324" class="small">- dataPrevistaDevolucao</text><text x="592" y="339" class="small">- dataEfetivaDevolucao</text><text x="592" y="361" class="tiny">+ calcularDiasAtraso()</text><text x="592" y="376" class="tiny">+ encerrar()</text>
+    <rect x="830" y="422" width="195" height="117" class="uml-entity"/><text x="896" y="445" class="t bold">Reserva</text><line x1="830" y1="455" x2="1025" y2="455" class="assoc"/><text x="842" y="473" class="small">- dataReserva</text><text x="842" y="488" class="small">- dataLimiteRetirada</text><text x="842" y="503" class="small">- situacao</text><text x="842" y="525" class="tiny">+ disponibilizarParaRetirada()</text>
+    <rect x="570" y="466" width="205" height="114" class="uml-entity"/><text x="649" y="489" class="t bold">Multa</text><line x1="570" y1="499" x2="775" y2="499" class="assoc"/><text x="582" y="517" class="small">- diasAtraso: long</text><text x="582" y="532" class="small">- valor: BigDecimal</text><text x="582" y="547" class="small">- situacao: PENDENTE/PAGA</text><text x="582" y="568" class="tiny">+ registrarPagamento()</text>
+    <path d="M108,138 L108,195" class="assoc"/><path d="M55,324 L55,390" class="assoc"/><path d="M151,324 L151,390" class="assoc"/><path d="M108,324 L108,458" class="assoc"/><path d="M108,138 L108,548" class="assoc"/>
+    <path d="M555,95 L650,95" class="line"/><text x="572" y="87" class="tiny">composta por</text><path d="M555,132 L850,102" class="line"/><text x="676" y="110" class="tiny">gerencia</text>
+    <path d="M938,164 L938,225" class="line"/><text x="945" y="198" class="tiny">1 / 0..*</text><path d="M935,164 L935,422" class="line"/><text x="943" y="389" class="tiny">1 / 0..*</text>
+    <path d="M198,260 L580,314" class="line"/><text x="385" y="274" class="tiny">1 / 0..*</text><path d="M198,278 L570,521" class="line"/><text x="367" y="415" class="tiny">1 / 0..*</text><path d="M785,323 L840,285" class="line"/><path d="M775,520 L684,390" class="line"/><path d="M830,479 L198,285" class="line"/>
+  </svg>
+  <div class="note"><b>Notacao:</b> linhas com multiplicidade representam associacoes; o losango de composicao esta representado no fonte PlantUML em <code>docs/uml/01_diagrama_classes.puml</code>. Enumeracoes tipam os estados de membro, exemplar, reserva e multa.</div>
+  <div class="footer">2 | Erick Silva Andrade Moraes | PB - TP2</div>
+</section>
+
+<section class="page">
+  <h2>2. Diagrama de sequencia - UC01 Realizar emprestimo</h2>
+  <p>O fluxo mostra a ordem temporal dos objetos. Os blocos alternativos registram os dois caminhos: autorizacao ou bloqueio por regra de negocio.</p>
+  <svg viewBox="0 0 1000 610" aria-label="Diagrama de sequencia de emprestimo">
+    <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d6680"/></marker></defs>
+    <g class="box"><rect x="40" y="20" width="110" height="38"/><rect x="220" y="20" width="110" height="38"/><rect x="400" y="20" width="150" height="38"/><rect x="635" y="20" width="100" height="38"/><rect x="830" y="20" width="115" height="38"/></g>
+    <text x="75" y="44" class="t bold">Membro</text><text x="252" y="44" class="t bold">Main/UI</text><text x="422" y="44" class="t bold">BibliotecaService</text><text x="653" y="44" class="t bold">Exemplar</text><text x="846" y="44" class="t bold">Emprestimo</text>
+    <g class="life"><line x1="95" y1="58" x2="95" y2="570"/><line x1="275" y1="58" x2="275" y2="570"/><line x1="475" y1="58" x2="475" y2="570"/><line x1="685" y1="58" x2="685" y2="570"/><line x1="887" y1="58" x2="887" y2="570"/></g>
+    <path d="M95,91 L275,91" class="msg"/><text x="114" y="83" class="small">1: solicitar emprestimo</text><path d="M275,127 L475,127" class="msg"/><text x="292" y="119" class="small">1.1: registrarEmprestimo(...)</text><path d="M475,163 L95,163" class="msg"/><text x="196" y="155" class="small">1.1.1: validar cadastro, limite e pendencias</text>
+    <rect x="370" y="188" width="575" height="184" class="alt"/><text x="379" y="204" class="tiny bold">[elegivel]</text><path d="M475,225 L685,225" class="msg"/><text x="505" y="217" class="small">1.1.2: estaDisponivelParaEmprestimo()</text><path d="M475,261 L887,261" class="msg"/><text x="570" y="253" class="small">1.1.3: criar(hoje, 14 dias)</text><path d="M475,298 L685,298" class="msg"/><text x="535" y="290" class="small">1.1.4: emprestar()</text><path d="M475,334 L275,334" class="ret"/><text x="321" y="326" class="small">1.2: devolver prazo previsto</text><path d="M275,354 L95,354" class="ret"/><text x="130" y="346" class="small">1.3: confirmar</text>
+    <rect x="220" y="402" width="330" height="92" class="alt"/><text x="229" y="420" class="tiny bold">[cadastro invalido OU limite OU pendencia OU exemplar indisponivel]</text><path d="M475,445 L275,445" class="ret"/><text x="322" y="437" class="small">RegraNegocioException</text><path d="M275,476 L95,476" class="ret"/><text x="136" y="468" class="small">informar motivo</text>
+  </svg>
+  <div class="note"><b>Regra de negocio aplicada:</b> prazo de 14 dias, no maximo 3 emprestimos ativos, cadastro valido, ausencia de multa e atraso pendentes, e exemplar apto para uso.</div>
+  <div class="footer">3 | Erick Silva Andrade Moraes | PB - TP2</div>
+</section>
+
+<section class="page">
+  <h2>3. Diagrama de sequencia - UC02 Registrar devolucao</h2>
+  <p>A devolucao encerra o emprestimo, registra a condicao apurada pelo bibliotecario e cria multa apenas quando a data efetiva ultrapassa a prevista.</p>
+  <svg viewBox="0 0 1000 610" aria-label="Diagrama de sequencia de devolucao">
+    <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d6680"/></marker></defs>
+    <g class="box"><rect x="25" y="20" width="120" height="38"/><rect x="185" y="20" width="130" height="38"/><rect x="360" y="20" width="150" height="38"/><rect x="560" y="20" width="110" height="38"/><rect x="720" y="20" width="100" height="38"/><rect x="860" y="20" width="105" height="38"/></g>
+    <text x="59" y="44" class="t bold">Membro</text><text x="202" y="44" class="t bold">Bibliotecario</text><text x="382" y="44" class="t bold">BibliotecaService</text><text x="580" y="44" class="t bold">Emprestimo</text><text x="739" y="44" class="t bold">Exemplar</text><text x="885" y="44" class="t bold">Multa</text>
+    <g class="life"><line x1="85" y1="58" x2="85" y2="565"/><line x1="250" y1="58" x2="250" y2="565"/><line x1="435" y1="58" x2="435" y2="565"/><line x1="615" y1="58" x2="615" y2="565"/><line x1="770" y1="58" x2="770" y2="565"/><line x1="912" y1="58" x2="912" y2="565"/></g>
+    <path d="M85,90 L250,90" class="msg"/><text x="100" y="82" class="small">1: entregar exemplar</text><path d="M250,125 L435,125" class="msg"/><text x="263" y="117" class="small">1.1: registrarDevolucao(...)</text><path d="M435,163 L615,163" class="msg"/><text x="474" y="155" class="small">1.1.1: encerrar(data)</text><path d="M435,200 L770,200" class="msg"/><text x="538" y="192" class="small">1.1.2: receberDevolucao(condicao)</text>
+    <rect x="390" y="224" width="570" height="110" class="alt"/><text x="400" y="242" class="tiny bold">[data efetiva &gt; data prevista]</text><path d="M435,265 L615,265" class="msg"/><text x="465" y="257" class="small">1.1.3: calcularDiasAtraso()</text><path d="M435,302 L912,302" class="msg"/><text x="580" y="294" class="small">1.1.4: criar multa (dias x valor diario)</text>
+    <rect x="390" y="360" width="430" height="76" class="alt"/><text x="400" y="378" class="tiny bold">[exemplar DISPONIVEL e ha reserva PENDENTE]</text><path d="M435,403 L770,403" class="msg"/><text x="515" y="395" class="small">1.1.5: separarParaReserva()</text><path d="M435,470 L250,470" class="ret"/><text x="299" y="462" class="small">1.2: confirmar resultado</text>
+  </svg>
+  <div class="note"><b>Regra de negocio aplicada:</b> multa proporcional aos dias corridos de atraso, vinculada ao membro e ao emprestimo; exemplar danificado permanece indisponivel.</div>
+  <div class="footer">4 | Erick Silva Andrade Moraes | PB - TP2</div>
+</section>
+
+<section class="page">
+  <h2>4. Diagrama de sequencia - UC03 Realizar reserva</h2>
+  <p>A reserva e do livro, e nao de um exemplar. Por isso a consulta verifica se <i>todos</i> os exemplares daquele titulo estao emprestados antes de inserir o membro na fila cronologica.</p>
+  <svg viewBox="0 0 1000 610" aria-label="Diagrama de sequencia de reserva">
+    <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d6680"/></marker></defs>
+    <g class="box"><rect x="35" y="20" width="110" height="38"/><rect x="205" y="20" width="110" height="38"/><rect x="380" y="20" width="155" height="38"/><rect x="610" y="20" width="100" height="38"/><rect x="805" y="20" width="105" height="38"/></g>
+    <text x="70" y="44" class="t bold">Membro</text><text x="237" y="44" class="t bold">Main/UI</text><text x="402" y="44" class="t bold">BibliotecaService</text><text x="642" y="44" class="t bold">Livro</text><text x="828" y="44" class="t bold">Reserva</text>
+    <g class="life"><line x1="90" y1="58" x2="90" y2="565"/><line x1="260" y1="58" x2="260" y2="565"/><line x1="458" y1="58" x2="458" y2="565"/><line x1="660" y1="58" x2="660" y2="565"/><line x1="857" y1="58" x2="857" y2="565"/></g>
+    <path d="M90,91 L260,91" class="msg"/><text x="110" y="83" class="small">1: solicitar reserva</text><path d="M260,127 L458,127" class="msg"/><text x="280" y="119" class="small">1.1: registrarReserva(...)</text><path d="M458,164 L90,164" class="msg"/><text x="180" y="156" class="small">1.1.1: verificar cadastro</text>
+    <rect x="370" y="188" width="540" height="210" class="alt"/><text x="380" y="205" class="tiny bold">[cadastro valido]</text><path d="M458,230 L660,230" class="msg"/><text x="480" y="222" class="small">1.1.2: todosExemplaresEmprestados()</text><path d="M458,267 L660,267" class="msg"/><text x="490" y="259" class="small">1.1.3: existeReservaAtivaDo(membro)</text><path d="M458,304 L857,304" class="msg"/><text x="580" y="296" class="small">1.1.4: criar(livro, membro, data)</text><path d="M458,341 L660,341" class="msg"/><text x="505" y="333" class="small">1.1.5: adicionarReserva(FIFO)</text><path d="M458,380 L260,380" class="ret"/><text x="318" y="372" class="small">1.2: reserva PENDENTE</text>
+    <rect x="210" y="436" width="325" height="72" class="alt"/><text x="220" y="454" class="tiny bold">[ha exemplar disponivel OU reserva duplicada OU cadastro invalido]</text><path d="M458,485 L260,485" class="ret"/><text x="315" y="477" class="small">RegraNegocioException</text>
+  </svg>
+  <div class="note"><b>Regra de negocio aplicada:</b> a reserva exige cadastro valido, todos os exemplares emprestados e ausencia de outra reserva ativa do mesmo membro para o mesmo livro.</div>
+  <div class="footer">5 | Erick Silva Andrade Moraes | PB - TP2</div>
+</section>
+
+<section class="page">
+  <h2>5. Comunicacao dos cenarios</h2>
+  <p>Os tres diagramas abaixo representam os mesmos cenarios das paginas anteriores. Aqui, a enfase e a rede de objetos e a numeracao, e nao as linhas do tempo.</p>
+  <h3>UC01 - Emprestimo</h3>
+  <svg viewBox="0 0 1000 210" aria-label="Diagrama de comunicacao de emprestimo">
+    <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d6680"/></marker></defs>
+    <rect x="30" y="80" width="130" height="44" class="box"/><rect x="240" y="80" width="130" height="44" class="box"/><rect x="445" y="55" width="170" height="55" class="box"/><rect x="710" y="25" width="125" height="44" class="box"/><rect x="710" y="132" width="125" height="44" class="box"/>
+    <text x="53" y="107" class="t bold">membro:Membro</text><text x="277" y="107" class="t bold">ui:Main</text><text x="466" y="83" class="t bold">service:BibliotecaService</text><text x="727" y="52" class="t bold">exemplar:Exemplar</text><text x="725" y="159" class="t bold">emprestimo:Emprestimo</text>
+    <path d="M160,96 L240,96" class="msg"/><text x="165" y="88" class="tiny">1 solicitar</text><path d="M370,94 L445,87" class="msg"/><text x="373" y="83" class="tiny">1.1 registrar</text><path d="M445,105 L160,112" class="msg"/><text x="263" y="124" class="tiny">1.1.1 validar</text><path d="M615,74 L710,50" class="msg"/><text x="624" y="56" class="tiny">1.1.2 verificar</text><path d="M615,98 L710,148" class="msg"/><text x="625" y="132" class="tiny">1.1.3 criar</text><path d="M615,80 L710,60" class="msg"/><text x="630" y="73" class="tiny">1.1.4 emprestar</text>
+  </svg>
+  <h3>UC02 - Devolucao</h3>
+  <svg viewBox="0 0 1000 210" aria-label="Diagrama de comunicacao de devolucao">
+    <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d6680"/></marker></defs>
+    <rect x="25" y="85" width="145" height="44" class="box"/><rect x="235" y="85" width="125" height="44" class="box"/><rect x="425" y="55" width="170" height="55" class="box"/><rect x="680" y="15" width="130" height="44" class="box"/><rect x="680" y="80" width="120" height="44" class="box"/><rect x="680" y="150" width="110" height="44" class="box"/>
+    <text x="40" y="112" class="t bold">admin:Bibliotecario</text><text x="266" y="112" class="t bold">ui:Main</text><text x="446" y="83" class="t bold">service:BibliotecaService</text><text x="700" y="42" class="t bold">emprestimo</text><text x="705" y="107" class="t bold">exemplar</text><text x="710" y="177" class="t bold">multa/fila</text>
+    <path d="M170,101 L235,101" class="msg"/><text x="171" y="91" class="tiny">1 registrar</text><path d="M360,99 L425,90" class="msg"/><text x="362" y="89" class="tiny">1.1 devolver</text><path d="M595,72 L680,37" class="msg"/><text x="602" y="52" class="tiny">1.1.1 encerrar</text><path d="M595,88 L680,101" class="msg"/><text x="605" y="82" class="tiny">1.1.2 inspecionar</text><path d="M595,101 L680,172" class="msg"/><text x="598" y="138" class="tiny">1.1.3 multa / reserva</text>
+  </svg>
+  <h3>UC03 - Reserva</h3>
+  <svg viewBox="0 0 1000 210" aria-label="Diagrama de comunicacao de reserva">
+    <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d6680"/></marker></defs>
+    <rect x="35" y="82" width="130" height="44" class="box"/><rect x="245" y="82" width="120" height="44" class="box"/><rect x="435" y="50" width="170" height="55" class="box"/><rect x="700" y="25" width="110" height="44" class="box"/><rect x="700" y="135" width="120" height="44" class="box"/>
+    <text x="55" y="109" class="t bold">membro:Membro</text><text x="278" y="109" class="t bold">ui:Main</text><text x="455" y="78" class="t bold">service:BibliotecaService</text><text x="736" y="52" class="t bold">livro:Livro</text><text x="731" y="162" class="t bold">reserva:Reserva</text>
+    <path d="M165,98 L245,98" class="msg"/><text x="169" y="88" class="tiny">1 solicitar</text><path d="M365,98 L435,90" class="msg"/><text x="366" y="88" class="tiny">1.1 registrar</text><path d="M435,102 L165,112" class="msg"/><text x="260" y="126" class="tiny">1.1.1 validar cadastro</text><path d="M605,73 L700,48" class="msg"/><text x="610" y="57" class="tiny">1.1.2 todos emprestados</text><path d="M605,96 L700,156" class="msg"/><text x="610" y="133" class="tiny">1.1.3 criar / enfileirar</text>
+  </svg>
+  <div class="note"><b>Leitura:</b> a numeracao preserva a ordem logica das mensagens. O mesmo objeto <b>BibliotecaService</b> coordena as operacoes, mas as regras especificas permanecem nas entidades.</div>
+  <div class="footer">6 | Erick Silva Andrade Moraes | PB - TP2</div>
+</section>
+
+<section class="page">
+  <h2>6. Como eu conferi o modelo e o codigo</h2>
+  <p>Neste relatorio, eu, Erick Silva Andrade Moraes, explico as escolhas que fiz no TP2. Depois de montar o diagrama de classes, eu conferi se cada classe aparecia no codigo com a mesma responsabilidade. Usei os mesmos nomes para facilitar essa comparacao.</p>
+  <table>
+    <thead><tr><th>Elemento UML</th><th>Arquivo Java</th><th>Correspondencia / responsabilidade</th></tr></thead>
+    <tbody>
+      <tr><td>Pessoa</td><td>Pessoa.java</td><td>Superclasse com nome e validacao de campos obrigatorios.</td></tr>
+      <tr><td>Membro, Aluno, Professor e Funcionario</td><td>Membro.java e subclasses</td><td>Heranca/polimorfismo em <code>getTipo()</code>; historico, cadastro e pendencias.</td></tr>
+      <tr><td>Bibliotecario</td><td>Bibliotecario.java</td><td>Representa o ator administrativo e valida se esta ativo.</td></tr>
+      <tr><td>Livro e Exemplar</td><td>Livro.java; Exemplar.java</td><td>Composicao do acervo; ISBN, patrimonio, estado e disponibilidade.</td></tr>
+      <tr><td>Emprestimo</td><td>Emprestimo.java</td><td>Datas, prazo de 14 dias, atraso e encerramento.</td></tr>
+      <tr><td>Reserva</td><td>Reserva.java</td><td>Reserva do livro, data, prazo de retirada e estados da fila FIFO.</td></tr>
+      <tr><td>Multa</td><td>Multa.java</td><td>Vinculo com membro/emprestimo, dias, valor aplicado e pagamento.</td></tr>
+      <tr><td>PoliticaBiblioteca</td><td>PoliticaBiblioteca.java</td><td>Centraliza limite 3, prazo 14, retirada reservada e multa configuravel.</td></tr>
+      <tr><td>BibliotecaService</td><td>BibliotecaService.java</td><td>Fachada dos UC01, UC02 e UC03; aplica regras e usa colecoes.</td></tr>
+      <tr><td>Estados e excecao</td><td>Enumeracoes e RegraNegocioException.java</td><td>Garante estados validos e trata bloqueios de negocio.</td></tr>
+    </tbody>
+  </table>
+  <h3>O que eu conferi nos cenarios</h3>
+  <table>
+    <thead><tr><th>Caso de uso TP1</th><th>Metodo</th><th>Regras verificadas</th></tr></thead>
+    <tbody>
+      <tr><td>UC01 - Emprestimo</td><td>registrarEmprestimo</td><td>Cadastro, maximo de tres ativos, pendencias, condicao do exemplar e prazo de 14 dias.</td></tr>
+      <tr><td>UC02 - Devolucao</td><td>registrarDevolucao</td><td>Encerra, armazena data efetiva, calcula multa e encaminha reserva prioritaria.</td></tr>
+      <tr><td>UC03 - Reserva</td><td>registrarReserva</td><td>Cadastro valido, todos os exemplares emprestados e sem duplicidade.</td></tr>
+    </tbody>
+  </table>
+  <h3>Decisoes que eu tomei</h3>
+  <p>Eu criei <b>PoliticaBiblioteca</b> para deixar prazo, limite e multa em um so lugar. Tambem usei estados enumerados para evitar combinacoes invalidas. Eu nao encontrei diferenca estrutural entre o diagrama atualizado e o codigo. Os itens que eram propostas no TP1 - prazo de retirada da reserva e valor diario configuravel - foram implementados nesta versao.</p>
+  <div class="note"><b>Minha conferencia:</b> deixei o relatorio completo em <code>docs/RELATORIO_RASTREABILIDADE.md</code> e os sete fontes PlantUML editaveis em <code>docs/uml/</code>.</div>
+  <div class="footer">7 | Erick Silva Andrade Moraes | PB - TP2</div>
+</section>
+
+<section class="page">
+  <h2>7. Implementacao e teste</h2>
+  <div class="two">
+    <div><h3>Como eu organizei o codigo</h3><ul><li><b>Encapsulamento:</b> deixei os atributos privados e as colecoes apenas para leitura.</li><li><b>Heranca e polimorfismo:</b> usei Membro abstrato e tres categorias concretas.</li><li><b>Colecoes:</b> usei <code>HashMap</code> para buscar por identificador e <code>ArrayList</code> para historicos e filas.</li><li><b>Excecoes:</b> usei <code>RegraNegocioException</code> para bloqueios previstos e <code>try/catch</code> no menu.</li><li><b>Datas:</b> usei <code>LocalDate</code> e <code>ChronoUnit.DAYS</code> para calcular a multa.</li></ul></div>
+    <div><h3>O que eu testei</h3><ul><li><span class="check">OK</span> Emprestimo para M001, com prazo de 14 dias.</li><li><span class="check">OK</span> Devolucao com 3 dias de atraso e multa de R$ 6,00.</li><li><span class="check">OK</span> Bloqueio de novo emprestimo enquanto a multa esta pendente.</li><li><span class="check">OK</span> Pagamento integral e desbloqueio do membro.</li><li><span class="check">OK</span> Reserva somente depois de E001 e E002 estarem emprestados.</li><li><span class="check">OK</span> Devolucao encaminhando E001 para o primeiro membro da fila.</li></ul></div>
+  </div>
+  <h3>Como executar</h3>
+  <div class="note"><code>javac -encoding UTF-8 -d out (Get-ChildItem -Recurse -Filter *.java | ForEach-Object FullName)</code><br><code>java -cp out Main</code><br><br>Na tela inicial, digite <b>6</b> para executar o roteiro automatico que sustenta a demonstracao do video.</div>
+  <h3>Conclusao</h3>
+  <p>Com este trabalho, eu consegui transformar os tres cenarios principais do TP1 em classes, codigo e testes simples. No programa, da para acompanhar a mudanca de estado do exemplar, o prazo do emprestimo, o calculo da multa e a fila de reservas.</p>
+  <div class="footer">8 | Erick Silva Andrade Moraes | PB - TP2</div>
+</section>
+
+</body>
+</html>
+

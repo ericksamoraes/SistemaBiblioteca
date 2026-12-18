@@ -1,0 +1,23 @@
+@startuml
+title UC02 - Comunicacao: devolucao
+left to right direction
+object "bibliotecario:Bibliotecario" as admin
+object "ui:Main" as ui
+object "service:BibliotecaService" as service
+object "emprestimo:Emprestimo" as emp
+object "exemplar:Exemplar" as ex
+object "multa:Multa" as multa
+object "livro:Livro" as livro
+
+admin -> ui : 1: registrar devolucao
+ui -> service : 1.1: registrarDevolucao(...)
+service -> emp : 1.1.1: encerrar(data)
+service -> ex : 1.1.2: receberDevolucao(condicao)
+service -> emp : 1.1.3: calcularDiasAtraso()
+service -> multa : 1.1.4: criar se atraso > 0
+service -> livro : 1.1.5: proximaReservaElegivel()
+service -> ex : 1.1.6: separarParaReserva()
+service -> ui : 1.2: confirmar resultado
+@enduml
+
+

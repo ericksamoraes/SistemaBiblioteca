@@ -1,0 +1,5 @@
+public enum SituacaoReserva {
+    PENDENTE, DISPONIVEL_PARA_RETIRADA, ATENDIDA, CANCELADA, EXPIRADA
+}
+
+

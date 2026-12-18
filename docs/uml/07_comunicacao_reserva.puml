@@ -1,0 +1,21 @@
+@startuml
+title UC03 - Comunicacao: reserva
+left to right direction
+object "membro:Membro" as membro
+object "ui:Main" as ui
+object "service:BibliotecaService" as service
+object "livro:Livro" as livro
+object "reserva:Reserva" as reserva
+
+membro -> ui : 1: solicitar reserva
+ui -> service : 1.1: registrarReserva(...)
+service -> membro : 1.1.1: verificar cadastro
+service -> livro : 1.1.2: verificar todos emprestados
+service -> livro : 1.1.3: verificar reserva duplicada
+service -> reserva : 1.1.4: criar(data)
+service -> livro : 1.1.5: adicionarReserva(reserva)
+service -> ui : 1.2: confirmar reserva
+ui -> membro : 1.3: informar fila FIFO
+@enduml
+
+

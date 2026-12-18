@@ -1,0 +1,33 @@
+@startuml
+title UC02 - Registrar devolucao e multa
+actor Membro
+actor Bibliotecario
+participant "Main/UI" as UI
+participant "BibliotecaService" as BS
+participant "Emprestimo" as EMP
+participant "Exemplar" as EX
+participant "Multa" as MU
+participant "Livro/Fila" as LI
+
+Membro -> Bibliotecario : entregar exemplar
+Bibliotecario -> UI : informar patrimonio e condicao
+UI -> BS : registrarDevolucao(admin, patrimonio, data, condicao)
+BS -> EMP : encerrar(data)
+BS -> EX : receberDevolucao(condicao)
+alt data > prazo
+  BS -> EMP : calcularDiasAtraso(data)
+  create MU
+  BS -> MU : new(membro, emprestimo, dias, valorDiario)
+  BS --> UI : multa criada
+else sem atraso
+  BS --> UI : devolucao sem multa
+end
+alt exemplar em boas condicoes e existe reserva pendente
+  BS -> LI : proximaReservaElegivel()
+  BS -> EX : separarParaReserva()
+  BS --> UI : exemplar reservado ao proximo membro
+end
+UI --> Bibliotecario : confirmar devolucao
+@enduml
+
+
